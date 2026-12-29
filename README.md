@@ -42,6 +42,18 @@
 | `lz-hook.js` / `lz-lite.css` / `lz-lite.js` | 界面补丁 |
 | `RELEASE.md` | 发布页说明 |
 
+## 支持打赏
+
+折腾这个精简版花了不少功夫，如果你觉得好用、帮你省了事，欢迎请我喝杯奶茶，有能力的捧个钱场 🙏
+
+<div align='center'>
+  <img src='https://aka.doubaocdn.com/s/p5DF2G6GIM' width='220' alt='微信收款码'>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src='https://aka.doubaocdn.com/s/xQMpZfiFHM' width='220' alt='支付宝收款码'>
+  <br>
+  <sub>微信 &nbsp;·&nbsp; 支付宝</sub>
+</div>
+
 ## 注意事项
 
 - 仅支持联想拯救者（装 Legion Zone）机型，本版针对 3.0.1.12093 验证
