@@ -1,0 +1,60 @@
+/* ============================================================
+   Legion Zone 精简版界面补丁（外挂式，仅影响样式与隐藏，不改原生逻辑）
+   ============================================================ */
+
+/* ---------- 首页：仪表盘放大居中 ----------
+   缩放倍率由 lz-lite.js 按窗口可用宽高动态计算（上限1.5），
+   以行内 !important 写入 --dash-scale，保证画布完整可见、
+   底部 安静/均衡/野兽/超能 模式行不被裁切 */
+.home-monitor-section {
+  justify-content: center !important;
+  width: 100% !important;
+  flex: 0 0 auto !important;
+}
+.home-scroll {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.home-scroll > main {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+/* ---------- 首页：删除右侧存储卡 + 工具卡 ---------- */
+.monitor-side { display: none !important; }
+
+/* ---------- 首页：删除游戏数据 + AI工具箱 ---------- */
+section.home-game-section { display: none !important; }
+
+/* ---------- 首页：删除排行榜（为你Pick好游/拯救者都在玩/游戏推荐） ---------- */
+section.home-ranking-section { display: none !important; }
+
+/* ---------- 首页：删除游戏日历 ---------- */
+.game-calendar { display: none !important; }
+
+/* ---------- 侧边栏：删除 游戏中心 / 我的游戏 / 运营位 ---------- */
+.lz-nav-item.brand,
+.lz-nav-item.gamecenter,
+.lz-nav-item.mygame,
+.lz-nav-divider { display: none !important; }
+
+/* 轻量版侧栏兜底 */
+.lite-nav-item--game-center,
+.lite-nav-item--mini-game,
+.lite-nav-item--my-game,
+.lite-recent-title,
+.lite-recent-list { display: none !important; }
+
+/* ---------- 顶栏：删除账号登录 / 用户区 ---------- */
+.login, .user { display: none !important; }
+
+/* ---------- 我的设备：隐藏 外设/更多 ---------- */
+.MyDevice header li:has(> a.Peripheral),
+.MyDevice header li:has(> a.more) { display: none !important; }
+
+/* ---------- 显示页：删除 显示模式外的其它显示增强 ---------- */
+.MyDevice .BeyondVision,
+.MyDevice .ShadowBoost,
+.MyDevice .OverDriveX100 { display: none !important; }
