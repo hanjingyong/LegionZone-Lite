@@ -108,6 +108,16 @@ $relFiles = @(
 )
 foreach ($rel in $relDirs)  { MoveToBackup $rel }
 foreach ($rel in $relFiles) { MoveToBackup $rel }
+# 保留退出联动依赖：LeiGod 整体移走后，退出 Legion Zone 会调用 GameTools\lenovo_tool_100.exe（脚步声增强），
+# 找不到会弹“Windows 找不到文件”。所以移走后把这个 exe 单独还原回去（同 SEGamingAI\libs 一个道理）。
+$exitDep = 'LeiGod\GameTools\lenovo_tool_100.exe'
+$exitDepSrc = Join-Path $bak (Join-Path $verName $exitDep)
+$exitDepDst = Join-Path $ver $exitDep
+if ((Test-Path -LiteralPath $exitDepSrc) -and -not (Test-Path -LiteralPath $exitDepDst)) {
+    New-Item -ItemType Directory -Force -Path (Split-Path $exitDepDst) | Out-Null
+    Copy-Item -LiteralPath $exitDepSrc -Destination $exitDepDst -Force
+    if (Test-Path -LiteralPath $exitDepDst) { Log "已保留退出依赖: $exitDep" } else { Log "保留退出依赖失败: $exitDep" }
+}
 # 安装根目录下的同款升级/安装器
 foreach ($rel in @('lz_mcp_server.exe', 'LZUpdate.exe', 'LZDeltaInstaller.exe')) {
     $src = Join-Path $root $rel
